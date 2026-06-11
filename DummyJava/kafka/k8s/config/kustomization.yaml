@@ -1,0 +1,7 @@
+# ties other three together
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: # order matters
+  - configmap.yaml # must exist before Pods try to read from it
+  - kafka_pod.yaml # pods come after config
+  - kafka_service.yaml # services come last

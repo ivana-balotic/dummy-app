@@ -1,0 +1,72 @@
+Zero
+Need to have docker, minikube, kubectl
+
+First
+Config file in kafka folder with 4 yaml
+
+Second
+run command
+minikube start
+
+to check if running correctly
+minikube status
+
+Third
+run command
+kubectl apply -k .
+from inside kafka/k8s/config folder where kustomization.yaml lives
+
+kubectl apply means "make the cluster look like what I described in this file".
+You're telling Kubernetes:
+
+Read these configuration files
+Compare what I described with what's currently running
+If something doesn't exist yet — create it
+If something exists but is different — update it
+If something matches exactly — leave it alone
+-k flag specifically tells kubectl to use Kustomize to process the files,
+meaning it reads kustomization.yaml first and then applies everything listed inside it in order
+
+if everything is created
+run kubectl get pods
+ to check
+
+ should see smth like
+ NAME                     READY   STATUS    RESTARTS   AGE
+ kafka-6ffbbd96c7-m9h5g   2/2     Running   0          2m6s
+because both kafka and zookeeper are running together in one pod on minikube
+
+Now
+Kafka reachable from outside the cluster at 192.168.49.2:30002
+ConfigMap storing your broker connection details
+A Service exposing Kafka with NodePort
+
+java app
+
+py script
+
+Run this command to get inside the Kafka container:
+kubectl exec -it kafka-6ffbbd96c7-m9h5g -c kafka -- /bin/bash
+This opens a terminal inside the running Kafka container. The -c kafka flag specifies which container since your Pod has two (zk and kafka).
+kafka-topics.sh --create --topic dummy-topic --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1
+
+What does each part mean?
+
+kafka-topics.sh — a script that comes with Kafka for managing topics
+--create — tells it to create a new topic
+--topic dummy-topic — the name of the topic, must match exactly what you have in your Java and Python code
+--bootstrap-server localhost:9092 — Kafka's address from inside the container, which is just localhost since we're inside the Pod
+--partitions 1 — how many partitions the topic has. For local learning use 1
+--replication-factor 1 — how many copies of the data to keep. Must be 1 since you only have one Kafka node
+
+run java app
+in terminal run py script - > python3 kafka_producer.py
+
+
+Remaining stepsRemaining steps
+
+ProcessBuilder — trigger the Antares Simulator as a background OS process when a Kafka message arrives
+InterruptedException — deliberately introduce a reliability issue and handle it properly
+Python script improvement — make the producer send more meaningful messages that simulate real triggers
+End to end test — verify the full chain works: Python → Kafka → Java → Simulator → Logs
+

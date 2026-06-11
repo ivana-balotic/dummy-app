@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dummy-config
+
+data:
+  broker.hostname: "192.168.49.2" #for local Minikube - Minikube IP address, not a cloud hostname
+  broker.port: "30002"

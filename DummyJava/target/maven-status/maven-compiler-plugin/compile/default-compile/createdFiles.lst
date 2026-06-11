@@ -1,0 +1,4 @@
+org/dummy/process/LauncherAntaresProcess.class
+org/dummy/kafka/DummyConsumer.class
+org/dummy/DummyApp.class
+org/dummy/kafka/KafkaConstants.class

@@ -1,0 +1,11 @@
+# stores config values
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dummy-config
+
+# because local minikube, local name zookeeper host, not broker.host name for ovh.net
+data:
+  zookeeper_host: "zookeeper"
+  zookeeper_port: "2181" # without " " its integer
+  kafka_port: "9092"

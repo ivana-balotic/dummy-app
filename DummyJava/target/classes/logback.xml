@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+            <!--  %d{HH:mm:ss} — timestamp
+            [%thread] — which thread wrote the log
+            %-5level — log level (INFO, WARN etc)
+            %logger{36} — which class wrote the log
+            %msg%n — the actual message followed by a new line-->
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE" />
+    </root>
+
+            <!--    The root logger acts as the catch-all —
+            any class not matched by a specific logger falls
+            through to it at INFO level, writing to CONSOLE.  -->
+
+    <logger name="org.apache.kafka" level="WARN" />
+
+            <!--    The Kafka logger overrides that default just
+            for classes under org.apache.kafka.*. -->
+
+</configuration>

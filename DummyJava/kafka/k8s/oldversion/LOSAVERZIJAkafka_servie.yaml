@@ -1,0 +1,29 @@
+# exposes ZooKeeper and Kafka to the network
+apiVersion: v1
+kind: Service
+metadata:
+  name: zookeeper-service
+
+# because inside port  fields - explicitly expects as integers - it doesnt need ""
+spec:
+  selector: # without matchLabels
+    app: zookeeper
+  ports:
+    - port: 2181
+      targetPort: 2181
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: kafka-service
+
+spec:
+  selector:
+    app: kafka
+  ports:
+    - port: 9092
+      targetPort: 9092
+      nodePort: 30001 # didnt need to have this because local, always can check with kubectl
+  type: NodePort
